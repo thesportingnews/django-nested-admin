@@ -365,7 +365,7 @@ class DjangoFormset {
       $firstTemplate = $template
         .closest(".djn-group")
         .find(
-          '> .djn-items > [id*="-empty"], > .djn-fieldset > .djn-items > [id*="-empty"]'
+          '> .djn-items > [id*="-empty"], > .djn-fieldset > .djn-items > [id*="-empty"], > .djn-fieldset > details > .djn-items > [id*="-empty"]'
         )
         .eq(0);
     }
@@ -580,7 +580,7 @@ class DjangoFormset {
         return;
       }
       $before = this.$inline
-        .find("> .djn-items, > .tabular > .module > .djn-items")
+        .find("> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items")
         .find("> .djn-item:not(#" + $form.attr("id") + ")")
         .eq(index);
       $before.after($form);
@@ -590,7 +590,7 @@ class DjangoFormset {
 
       if ($currentFormInline.djangoFormsetPrefix() != newFormsetPrefix) {
         $before = this.$inline
-          .find("> .djn-items, > .tabular > .module > .djn-items")
+          .find("> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items")
           .find("> .djn-item")
           .eq(index);
         $before.after($form);

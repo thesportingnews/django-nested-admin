@@ -24,7 +24,7 @@ $(document).ready(function () {
     "djnesting:initialized djnesting:mutate",
     function onMutate(e, $inline) {
       var $items = $inline.find(
-        "> .djn-items, > .tabular > .module > .djn-items"
+        "> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items"
       );
       var $rows = $items.children(".djn-tbody");
       $rows.removeClass("row1 row2");

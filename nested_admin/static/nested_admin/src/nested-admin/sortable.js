@@ -99,7 +99,7 @@ function createSortable($group) {
   const isPolymorphic = $group.is(".djn-is-polymorphic");
   return $group
     .find(
-      "> .djn-items, > .djn-fieldset > .djn-items, > .tabular > .module > .djn-items"
+      "> .djn-items, > .djn-fieldset > .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items"
     )
     .nestedSortable({
       handle: [

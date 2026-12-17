@@ -447,7 +447,7 @@ var DjangoFormset = /*#__PURE__*/function () {
     var $firstTemplate = this._$template;
 
     if (this.opts.childTypes) {
-      $firstTemplate = $template.closest(".djn-group").find('> .djn-items > [id*="-empty"], > .djn-fieldset > .djn-items > [id*="-empty"]').eq(0);
+      $firstTemplate = $template.closest(".djn-group").find('> .djn-items > [id*="-empty"], > .djn-fieldset > .djn-items > [id*="-empty"], > .djn-fieldset > details > .djn-items > [id*="-empty"]').eq(0);
     }
 
     if (this.opts.childTypes) {
@@ -635,14 +635,14 @@ var DjangoFormset = /*#__PURE__*/function () {
         return;
       }
 
-      $before = this.$inline.find("> .djn-items, > .tabular > .module > .djn-items").find("> .djn-item:not(#" + $form.attr("id") + ")").eq(index);
+      $before = this.$inline.find("> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items").find("> .djn-item:not(#" + $form.attr("id") + ")").eq(index);
       $before.after($form);
     } else {
       var $oldInline = (0,_jquery_shim_js__WEBPACK_IMPORTED_MODULE_7__["default"])("#" + oldFormsetPrefix + "-group");
       var $currentFormInline = $form.closest(".djn-group");
 
       if ($currentFormInline.djangoFormsetPrefix() != newFormsetPrefix) {
-        $before = this.$inline.find("> .djn-items, > .tabular > .module > .djn-items").find("> .djn-item").eq(index);
+        $before = this.$inline.find("> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items").find("> .djn-item").eq(index);
         $before.after($form);
       }
 
@@ -3629,7 +3629,7 @@ function updatePositions(prefix) {
 
 function createSortable($group) {
   var isPolymorphic = $group.is(".djn-is-polymorphic");
-  return $group.find("> .djn-items, > .djn-fieldset > .djn-items, > .tabular > .module > .djn-items").nestedSortable({
+  return $group.find("> .djn-items, > .djn-fieldset > .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items").nestedSortable({
     handle: ["> h3.djn-drag-handler", "> .djn-tools .drag-handler", "> .djn-td > .djn-tools .djn-drag-handler", "> .djn-tr > .is-sortable > .djn-drag-handler", "> .djn-tr > .grp-tools-container .djn-drag-handler"].join(", "),
 
     /**
@@ -7141,7 +7141,7 @@ _utils__WEBPACK_IMPORTED_MODULE_4__["default"].DjangoFormset = _jquery_djangofor
 
   (0,_jquery_shim_js__WEBPACK_IMPORTED_MODULE_2__["default"])('input[name$="-DELETE"]:checked').not('[name*="__prefix__"]').closest(".djn-inline-form").addClass("grp-predelete");
   (0,_jquery_shim_js__WEBPACK_IMPORTED_MODULE_2__["default"])(document).on("djnesting:initialized djnesting:mutate", function onMutate(e, $inline) {
-    var $items = $inline.find("> .djn-items, > .tabular > .module > .djn-items");
+    var $items = $inline.find("> .djn-items, > .djn-fieldset > details > .djn-items, > .tabular > .module > .djn-items, > .tabular > .module > details > .djn-items");
     var $rows = $items.children(".djn-tbody");
     $rows.removeClass("row1 row2");
     $rows.each(function (i, row) {
